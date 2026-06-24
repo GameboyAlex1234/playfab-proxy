@@ -34,7 +34,6 @@ app.get('/players', async (req, res) => {
 
         const data = await response.json();
 
-        // 🔥 IMPORTANT: show full PlayFab response for debugging
         console.log("PlayFab response:", data);
 
         if (!response.ok) {
@@ -44,7 +43,6 @@ app.get('/players', async (req, res) => {
             });
         }
 
-        // Extract result safely
         const result = data?.data?.FunctionResult;
 
         if (!result) {
